@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AvtoBaza — Müasir Avtomobil Məlumat Kataloqu</title>
+  <meta name="description" content="AvtoBaza: Azərbaycan dilində müasir avtomobil kataloqu, texniki göstəricilər, müqayisəli parametrlər və ətraflı məlumat bazası." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Ambient Glows -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--blue" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--orange" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="navbar" id="top">
+    <div class="container navbar__inner">
+      <a href="#home" class="brand" data-tab-link="home" aria-label="AvtoBaza Ana Səhifə">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__wordmark" aria-hidden="true"></span>
+      </a>
+
+      <nav class="nav-tabs" id="navTabs" role="tablist" aria-label="Əsas bölmələr">
+        <a href="#home" class="nav-tab is-active" data-tab="home" role="tab" aria-selected="true">Ana Səhifə</a>
+        <a href="#catalog" class="nav-tab" data-tab="catalog" role="tab" aria-selected="false">Kataloq <span class="nav-tab__count font-mono" id="navCatalogCount"></span></a>
+        <a href="#compare" class="nav-tab" data-tab="compare" role="tab" aria-selected="false">Müqayisə</a>
+        <a href="#tools" class="nav-tab" data-tab="tools" role="tab" aria-selected="false">Alətlər &amp; Kalkulyator</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: Ana Səhifə (#home) -->
+    <section class="tab-panel is-active" id="home" data-tab-panel="home" role="tabpanel">
+      <div class="hero">
+        <div class="container hero__inner">
+          <div class="hero__content">
+            <div class="hero__eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Azərbaycanın müasir avtomobil məlumat bazası</span>
+            </div>
+            <h1 class="hero__title">
+              Bütün texniki göstəricilər <span class="text-gradient">bir bazada.</span>
+            </h1>
+            <p class="hero__subtitle">
+              Klassik əfsanələrdən ən müasir hibrid və yolsuzluq modellərinə qədər — mühərrik gücü, ötürmə tipi və 0–100 km/s dinamikasını saniyələr içində araşdırın.
+            </p>
+            <div class="hero__cta">
+              <button type="button" class="btn btn--primary" data-tab-link="catalog">
+                <span>Kataloqa keç</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <button type="button" class="btn btn--ghost" data-tab-link="compare">Müqayisə et</button>
+              <button type="button" class="btn btn--ghost" data-tab-link="tools">Təkər Kalkulyatoru</button>
+            </div>
+          </div>
+
+          <div class="hero__stats" aria-label="Platforma statistikası">
+            <div class="stat-card">
+              <span class="stat-card__value font-mono" id="totalCarsCount">—</span>
+              <span class="stat-card__label">Seçilmiş Model</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card__value font-mono">06</span>
+              <span class="stat-card__label">Əsas Kateqoriya</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-card__value font-mono" id="totalVariantsCount">—</span>
+              <span class="stat-card__label">Variant Məlumatı</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured 6 Cars Showcase -->
+      <div class="showcase">
+        <div class="container">
+          <div class="catalog__header">
+            <div>
+              <h2 class="section-title">Seçilmiş Populyar Modellər</h2>
+              <p class="section-subtitle">Azərbaycanda ən çox axtarılan 6 nümunə avtomobil vitrini</p>
+            </div>
+            <button type="button" class="btn btn--sm btn--ghost" data-tab-link="catalog">
+              Bütün modellərə bax &rarr;
+            </button>
+          </div>
+          <div class="cars-grid" id="featuredGrid"></div>
+        </div>
+      </div>
+
+      <!-- Platform Highlights -->
+      <div class="features" id="haqqinda">
+        <div class="container">
+          <div class="features__grid">
+            <article class="feature-card">
+              <div class="feature-card__icon feature-card__icon--blue" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <path d="M13 2L4 14H12L11 22L20 10H12L13 2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>Real Vaxtda Axtarış</h3>
+              <p>Kateqoriya, marka və açar söz filtrləri səhifə yenilənmədən ani şəkildə işləyir.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-card__icon feature-card__icon--orange" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M7 9H17M7 13H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>Yan-Yana Müqayisə</h3>
+              <p>İki avtomobil variantının texniki göstəricilərini və əsas fərqlərini görün.</p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-card__icon feature-card__icon--blue" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                  <rect x="5" y="2" width="14" height="20" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M12 18H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>Təkər &amp; Klirens Kalkulyatoru</h3>
+              <p>Yeni təkər ölçülərinin klirensə, diametrə və spidometrə təsirini saniyələr içində hesablayın.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Kataloq (1000) (#catalog) -->
+    <section class="tab-panel catalog" id="catalog" data-tab-panel="catalog" role="tabpanel" hidden>
+      <div class="container">
+        <div class="catalog__header">
+          <div>
+            <h2 class="section-title">Avtomobil Kataloqu</h2>
+            <p class="section-subtitle">Kateqoriya seçin və ya model adına görə ani axtarış edin</p>
+          </div>
+          <div class="results-counter font-mono" id="resultsCounter" aria-live="polite">
+            6 model göstərilir
+          </div>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="controls-bar">
+          <div class="filter-pills" id="filterPills" role="tablist" aria-label="Kateqoriya filtrləri">
+            <button class="filter-pill is-active" type="button" data-category="all" role="tab" aria-selected="true">Hamısı</button>
+            <button class="filter-pill" type="button" data-category="classic" role="tab" aria-selected="false">Klassik &amp; Sovet</button>
+            <button class="filter-pill" type="button" data-category="sedan" role="tab" aria-selected="false">Şəhər avtomobilləri</button>
+            <button class="filter-pill" type="button" data-category="suv" role="tab" aria-selected="false">Krossover &amp; SUV</button>
+            <button class="filter-pill" type="button" data-category="premium" role="tab" aria-selected="false">Premium &amp; Alman</button>
+            <button class="filter-pill" type="button" data-category="pickup" role="tab" aria-selected="false">Pikap &amp; Off-Road</button>
+            <button class="filter-pill" type="button" data-category="ev" role="tab" aria-selected="false">Hibrid &amp; Elektrik</button>
+          </div>
+
+          <div class="controls-secondary">
+            <select id="brandFilter" class="select-input select-input--brand" aria-label="Marka seçin">
+              <option value="all">Bütün markalar</option>
+            </select>
+
+            <select id="sortFilter" class="select-input select-input--sort" aria-label="Kataloqu çeşidləyin">
+              <option value="recommended">Standart sıra</option>
+              <option value="power-desc">At gücü: çoxdan aza</option>
+              <option value="accel-asc">0–100: sürətlidən yavaşa</option>
+              <option value="weight-asc">Çəki: azdan çoxa</option>
+              <option value="name-asc">Model adı: A–Z</option>
+            </select>
+
+            <button type="button" class="btn btn--outline favorites-filter" id="favoritesFilter" aria-pressed="false">
+              ♡ Seçilmişlər <span id="favoritesCount">0</span>
+            </button>
+
+            <div class="search-box">
+              <svg class="search-box__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+                <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-box__input"
+                placeholder="Model, mühərrik və ya il axtar..."
+                aria-label="Avtomobil axtarışı"
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                id="clearSearchBtn"
+                class="search-box__clear"
+                aria-label="Axtarışı təmizlə"
+                hidden
+              >
+                &times;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cars Grid -->
+        <div class="cars-grid" id="carsGrid"></div>
+
+        <!-- Load More / Pagination -->
+        <div class="load-more-wrap" id="loadMoreWrap" hidden>
+          <button type="button" class="btn btn--primary" id="loadMoreBtn">
+            Daha çox yüklə (+24)
+          </button>
+          <span class="load-more-info font-mono" id="loadMoreInfo"></span>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-state__icon" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Axtarışınıza uyğun avtomobil tapılmadı</h3>
+          <p>Açar sözü dəyişin və ya bütün kateqoriyaları yenidən göstərin.</p>
+          <button type="button" class="btn btn--primary btn--sm" id="resetFiltersBtn">
+            Filtrləri sıfırla
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Müqayisə (#compare) -->
+    <section class="tab-panel compare-section" id="compare" data-tab-panel="compare" role="tabpanel" hidden>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Yan-Yana Müqayisə</h2>
+            <p class="section-subtitle">İki avtomobili seçin və ya kataloqdakı "Müqayisə et" düyməsini sıxın</p>
+          </div>
+        </div>
+
+        <div class="compare-selectors">
+          <div class="compare-select-card">
+            <label for="compareSelect1" class="compare-select-card__label">1-ci Avtomobil</label>
+            <input
+              type="search"
+              id="compareSearch1"
+              class="compare-quick-search"
+              placeholder="1-ci maşını süz (məs: BMW, Camry)..."
+              aria-label="1-ci avtomobil siyahısını süzün"
+              autocomplete="off"
+            />
+            <select id="compareSelect1" class="select-input" aria-label="1-ci avtomobili seçin"></select>
+          </div>
+
+          <div class="compare-vs font-mono" aria-hidden="true">VS</div>
+
+          <div class="compare-select-card">
+            <label for="compareSelect2" class="compare-select-card__label">2-ci Avtomobil</label>
+            <input
+              type="search"
+              id="compareSearch2"
+              class="compare-quick-search"
+              placeholder="2-ci maşını süz (məs: Mercedes, BYD)..."
+              aria-label="2-ci avtomobil siyahısını süzün"
+              autocomplete="off"
+            />
+            <select id="compareSelect2" class="select-input" aria-label="2-ci avtomobili seçin"></select>
+          </div>
+        </div>
+
+        <div class="compare-toolbar">
+          <button type="button" id="compareSwap" class="btn btn--outline btn--sm">⇄ Yerlərini dəyiş</button>
+          <label class="compare-toggle"><input type="checkbox" id="compareDifferences"> Yalnız fərqləri göstər</label>
+        </div>
+        <p id="compareEmpty" class="section-subtitle" role="status" hidden>Axtarışa uyğun variant tapılmadı. Axtarış sözünü dəyişin.</p>
+        <div id="compareResults">
+          <div class="compare-previews" id="comparePreviews"></div>
+          <section class="compare-summary" id="compareSummary" aria-labelledby="compareSummaryTitle">
+            <h3 id="compareSummaryTitle">Əsas fərqlər</h3>
+            <div class="compare-summary__grid" id="compareHighlights"></div>
+          </section>
+          <p class="section-subtitle" id="compareStatus" role="status" hidden></p>
+          <div class="compare-table-wrap" id="compareTableWrap">
+            <table class="compare-table" aria-label="Avtomobillərin müqayisə cədvəli">
+              <thead>
+                <tr>
+                  <th scope="col">Göstərici</th>
+                  <th scope="col" id="compareHead1">1-ci Avtomobil</th>
+                  <th scope="col" id="compareHead2">2-ci Avtomobil</th>
+                </tr>
+              </thead>
+              <tbody id="compareTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Alətlər & Kalkulyator (#tools) -->
+    <section class="tab-panel calculator-section" id="tools" data-tab-panel="tools" role="tabpanel" hidden>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Təkər Ölçüsü və Klirens Kalkulyatoru</h2>
+            <p class="section-subtitle">Zavod təkəri ilə yeni təkər ölçüləri arasındakı fərqi ani hesablayın</p>
+          </div>
+        </div>
+
+        <div class="calculator-layout">
+          <div class="calculator-inputs">
+            <div class="tire-card">
+              <div class="tire-card__header">
+                <span class="badge badge--category">Mövcud (Zavod) Təkər</span>
+                <span class="tire-card__preview font-mono" id="oldTirePreview">205/55 R16</span>
+              </div>
+              <div class="tire-fields">
+                <div class="field-group">
+                  <label for="oldWidth">En (mm)</label>
+                  <input type="number" id="oldWidth" class="number-input font-mono" value="205" min="125" max="355" step="5" />
+                </div>
+                <div class="field-group">
+                  <label for="oldProfile">Profil (%)</label>
+                  <input type="number" id="oldProfile" class="number-input font-mono" value="55" min="25" max="85" step="5" />
+                </div>
+                <div class="field-group">
+                  <label for="oldRim">Disk (düym)</label>
+                  <input type="number" id="oldRim" class="number-input font-mono" value="16" min="12" max="24" step="1" />
+                </div>
+              </div>
+            </div>
+
+            <div class="tire-card tire-card--new">
+              <div class="tire-card__header">
+                <span class="badge badge--year">Yeni Təkər</span>
+                <span class="tire-card__preview font-mono" id="newTirePreview">225/50 R17</span>
+              </div>
+              <div class="tire-fields">
+                <div class="field-group">
+                  <label for="newWidth">En (mm)</label>
+                  <input type="number" id="newWidth" class="number-input font-mono" value="225" min="125" max="355" step="5" />
+                </div>
+                <div class="field-group">
+                  <label for="newProfile">Profil (%)</label>
+                  <input type="number" id="newProfile" class="number-input font-mono" value="50" min="25" max="85" step="5" />
+                </div>
+                <div class="field-group">
+                  <label for="newRim">Disk (düym)</label>
+                  <input type="number" id="newRim" class="number-input font-mono" value="17" min="12" max="24" step="1" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="calculator-results">
+            <div class="clearance-indicator is-up" id="clearanceIndicator" aria-live="polite">
+              <span class="clearance-indicator__icon" id="clearanceIcon" aria-hidden="true">&#9650;</span>
+              <div>
+                <strong id="clearanceStatusTitle">Klirens artır</strong>
+                <p id="clearanceStatusDesc">Avtomobilin yerdən hündürlüyü yüksələcək.</p>
+              </div>
+            </div>
+
+            <div class="calc-metrics">
+              <div class="calc-metric-card">
+                <span class="calc-metric-card__label">Klirens dəyişikliyi</span>
+                <span class="calc-metric-card__value font-mono" id="clearanceDiffValue">+12.6 mm</span>
+              </div>
+              <div class="calc-metric-card">
+                <span class="calc-metric-card__label">Ümumi təkər diametri fərqi</span>
+                <span class="calc-metric-card__value font-mono" id="diameterDiffValue">+25.1 mm</span>
+                <span class="calc-metric-card__sub font-mono" id="diametersDetail">631.9 mm &rarr; 657.0 mm</span>
+              </div>
+              <div class="calc-metric-card">
+                <span class="calc-metric-card__label">Spidometr göstəricisi fərqi</span>
+                <span class="calc-metric-card__value font-mono" id="speedoDiffValue">+4.0%</span>
+                <span class="calc-metric-card__sub font-mono" id="speedoDetail">100 km/s-də real: 104.0 km/s</span>
+              </div>
+            </div>
+
+            <div class="tire-visual" aria-label="Təkər diametrlərinin vizual müqayisəsi">
+              <div class="tire-visual__row">
+                <span class="tire-visual__label">Mövcud</span>
+                <div class="tire-visual__track">
+                  <div class="tire-visual__bar tire-visual__bar--old" id="oldTireBar" style="width: 82%"></div>
+                </div>
+                <span class="tire-visual__mm font-mono" id="oldDiameterMm">631.9 mm</span>
+              </div>
+              <div class="tire-visual__row">
+                <span class="tire-visual__label">Yeni</span>
+                <div class="tire-visual__track">
+                  <div class="tire-visual__bar tire-visual__bar--new" id="newTireBar" style="width: 86%"></div>
+                </div>
+                <span class="tire-visual__mm font-mono" id="newDiameterMm">657.0 mm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" id="elaqe">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#home" class="brand" data-tab-link="home" aria-label="AvtoBaza Ana Səhifə">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__wordmark" aria-hidden="true"></span>
+        </a>
+        <p>Azərbaycan dilində müasir avtomobil məlumat kataloqu — V4.0</p>
+      </div>
+      <div class="footer__meta font-mono">
+        <span>&copy; 2026 AvtoBaza</span>
+        <span>•</span>
+        <a href="#home" data-tab-link="home">Ana Səhifə &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Car Detail Modal -->
+  <div class="modal-backdrop" id="carModal" hidden aria-hidden="true">
+    <div
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+    >
+      <button
+        type="button"
+        class="modal__close"
+        id="closeModalBtn"
+        aria-label="Pəncərəni bağla"
+      >
+        &times;
+      </button>
+      <div class="modal__body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="photos.js"></script>
+  <script src="white-background.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
